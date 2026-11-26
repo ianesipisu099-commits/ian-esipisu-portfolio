@@ -32,6 +32,32 @@ const projects = [
   },
   {
     number: "03",
+    title: "Retail Financial Health Analysis",
+    category: "SQL · Python · Excel · Power BI",
+    description:
+      "Seven-year financial analysis of 10 US-listed retailers using SEC filings. Evaluates profitability, liquidity, leverage, cash flow, and the impact of operating leases.",
+    image: "/images/projects/retail-financial-health-preview.png",
+    imageAlt: "Retail Financial Health Analysis dashboard preview",
+    tags: [
+      "PostgreSQL",
+      "Python",
+      "Excel",
+      "Power BI",
+      "SEC Data",
+      "Financial Analysis",
+    ],
+    link: "/projects/retail-financial-health-analysis",
+    linkText: "View Case Study",
+    external: false,
+    secondaryLink:
+      "https://github.com/ianesipisu099-commits/retail-financial-health-analysis",
+    secondaryLinkText: "View on GitHub",
+    downloadLink:
+      "https://raw.githubusercontent.com/ianesipisu099-commits/retail-financial-health-analysis/main/powerbi/retail_financial_health.pbix",
+    downloadLinkText: "Download Power BI",
+  },
+  {
+    number: "04",
     title: "Loan Portfolio & Credit Risk Analysis",
     category: "SQL · Excel · Financial Analysis",
     description:
@@ -54,7 +80,7 @@ const projects = [
     secondaryLinkText: "View on GitHub",
   },
   {
-    number: "04",
+    number: "05",
     title: "Financial Markets & Portfolio Risk",
     category: "Python · Financial Analysis",
     description:
@@ -65,29 +91,29 @@ const projects = [
     link: "https://github.com/ianesipisu099-commits/financial-markets-python-analysis",
     linkText: "View on GitHub",
     external: true,
-  }, 
-{
-  number: "05",
-  title: "Retail Profitability Analysis",
-  category: "SQL · PostgreSQL",
-  description:
-    "An end-to-end retail analytics project investigating sales performance, discount strategies, product profitability and returns using PostgreSQL.",
-  image: "/images/projects/retail-profitability-preview.png",
-  imageAlt: "Retail Profitability Analysis preview",
-  tags: [
-    "PostgreSQL",
-    "SQL",
-    "Data Analysis",
-    "Profitability Analysis",
-    "Business Intelligence",
-  ],
-  link: "/projects/retail-profitability-analysis",
-  linkText: "View Case Study",
-  external: false,
-  secondaryLink:
-    "https://github.com/ianesipisu099-commits/retail-profitability-analysis",
-  secondaryLinkText: "View on GitHub",
-},
+  },
+  {
+    number: "06",
+    title: "Retail Profitability Analysis",
+    category: "SQL · PostgreSQL",
+    description:
+      "An end-to-end retail analytics project investigating sales performance, discount strategies, product profitability and returns using PostgreSQL.",
+    image: "/images/projects/retail-profitability-preview.png",
+    imageAlt: "Retail Profitability Analysis preview",
+    tags: [
+      "PostgreSQL",
+      "SQL",
+      "Data Analysis",
+      "Profitability Analysis",
+      "Business Intelligence",
+    ],
+    link: "/projects/retail-profitability-analysis",
+    linkText: "View Case Study",
+    external: false,
+    secondaryLink:
+      "https://github.com/ianesipisu099-commits/retail-profitability-analysis",
+    secondaryLinkText: "View on GitHub",
+  },
 ];
 
 export default function Projects() {
@@ -205,6 +231,17 @@ export default function Projects() {
                     {project.secondaryLinkText} ↗
                   </a>
                 )}
+
+                {"downloadLink" in project && project.downloadLink && (
+                  <a
+                    href={project.downloadLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-400 transition-colors hover:text-white"
+                  >
+                    {project.downloadLinkText} ↓
+                  </a>
+                )}
               </div>
             </div>
           ))}
@@ -239,4 +276,3 @@ export default function Projects() {
     </section>
   );
 }
-
